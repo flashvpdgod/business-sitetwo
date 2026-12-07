@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoPack DE-UA | Екопакування з Німеччини для експортерів</title>
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --primary-dark: #1b5e20;
+      --bg-light: #f4f7f5;
+      --text: #222222;
+      --muted: #555555;
+      --white: #ffffff;
+      --border: #dce5de;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background-color: var(--white);
+      scroll-behavior: smooth;
+    }
+
+    /* Навігація */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Головний блок (Hero) */
+    .hero {
+      background: linear-gradient(135deg, #e8f5e9 0%, #f4f7f5 100%);
+      padding: 70px 0;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #c8e6c9;
+      color: var(--primary-dark);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      margin-bottom: 15px;
+      color: #111;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Секції */
+    section {
+      padding: 60px 0;
+    }
+
+    section:nth-child(even) {
+      background: var(--bg-light);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 35px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 25px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 12px;
+    }
+
+    /* Умови співпраці */
+    .terms-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .term-item strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    /* Калькулятор та форма замовлення */
+    .order-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .calc-result {
+      background: #e8f5e9;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .success-msg {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      background: #d4edda;
+      color: #155724;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    /* Підвал */
+    footer {
+      background: #1b261d;
+      color: #e0e0e0;
+      padding: 35px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin-bottom: 8px;
+    }
+
+    footer a {
+      color: #81c784;
+      text-decoration: none;
+    }
+
+    /* Адаптація для смартфонів */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+      .nav {
+        height: auto;
+        padding: 12px 0;
+        gap: 10px;
+        justify-content: center;
+      }
+      .nav-links {
+        gap: 12px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Навігація -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">EcoPack DE-UA</a>
+      <ul class="nav-links">
+        <li><a href="#products">Товари</a></li>
+        <li><a href="#advantages">Переваги</a></li>
+        <li><a href="#terms">Умови</a></li>
+        <li><a href="#order">Замовити</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Головний екран -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Прямий B2B-імпорт з Німеччини</span>
+      <h1>Сертифіковане екопакування для українських експортерів</h1>
+      <p>
+        Постачаємо біорозкладні пакувальні матеріали з Німеччини з повним пакетом сертифікатів ЄС (EN 13432, FSC). 
+        Допомагаємо українському бізнесу без перешкод експортувати товари до Євросоюзу відповідно до регламенту PPWR.
+      </p>
+      <a href="#order" class="btn">Розрахувати замовлення</a>
+    </div>
+  </section>
+
+  <!-- Товари -->
+  <section id="products">
+    <div class="container">
+      <h2>Асортимент пакувальних матеріалів</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Біорозкладна стрейч-плівка</h3>
+          <p>Виготовлена на основі кукурудзяного крохмалю (PLA). Міцна фіксація вантажу на палетах, повністю розкладається без мікропластику.</p>
+          <div class="price">від 95 EUR / рулон</div>
+        </div>
+        <div class="card">
+          <h3>Крафтова клейка стрічка</h3>
+          <p>Армована паперова стрічка на основі натурального каучуку. Не потребує відокремлення від картону при переробці в ЄС.</p>
+          <div class="price">від 45 EUR / коробка</div>
+        </div>
+        <div class="card">
+          <h3>Гуртовий комплект «Експорт 10»</h3>
+          <p>Готовий набір для пакування 10 європалет (стрейч-плівка, крафт-стрічка, картонні захисні кутники та вкладиші).</p>
+          <div class="price">250 EUR / комплект</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Переваги -->
+  <section id="advantages">
+    <div class="container">
+      <h2>Чому експортери обирають нас</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Готові сертифікати ЄС</h3>
+          <p>До кожної партії додаємо офіційні сертифікати EN 13432 та FSC від німецьких виробників для швидкого проходження митниці.</p>
+        </div>
+        <div class="card">
+          <h3>Відповідність нормам PPWR</h3>
+          <p>Матеріали відповідають новим екологічним вимогам Євросоюзу, що дозволяє уникнути додаткових екозборів при ввезенні товару.</p>
+        </div>
+        <div class="card">
+          <h3>Швидка B2B-логістика</h3>
+          <p>Регулярні поставки з Німеччини через електронне декларування (NCTS) та відвантаження зі складу в Україні за 1-2 дні.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Цільовий ринок та умови співпраці -->
+  <section id="terms">
+    <div class="container">
+      <h2>Ринок та умови співпраці</h2>
+      <div class="terms-box">
+        <div class="term-item">
+          <strong>Країна-партнер та ринок</strong>
+          Імпорт продукції з Німеччини для українських підприємств-експортерів (агро, харчова галузь, косметика, e-commerce), які працюють з ринком ЄС.
+        </div>
+        <div class="term-item">
+          <strong>Мови спілкування</strong>
+          Українська (підтримка клієнтів та договори в Україні), англійська та німецька (технічна документація та сертифікати виробника).
+        </div>
+        <div class="term-item">
+          <strong>Умови поставки та оплати</strong>
+          Мінімальне замовлення - від 1 гуртового комплекту (250 EUR). Безготівковий розрахунок з ПДВ, доставка по Україні або самовивіз зі складу.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Форма замовлення та калькулятор -->
+  <section id="order">
+    <div class="container">
+      <h2>Запит комерційної пропозиції</h2>
+      <div class="order-wrapper">
+        <form id="orderForm">
+          <div class="form-group">
+            <label for="company">Назва компанії або ФОП</label>
+            <input type="text" id="company" placeholder="ТОВ «Український Експорт»" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Робочий Email або телефон</label>
+            <input type="text" id="email" placeholder="export@company.ua" required>
+          </div>
+          <div class="form-group">
+            <label for="qty">Кількість гуртових комплектів (1 комплект = на 10 палет)</label>
+            <input type="number" id="qty" value="2" min="1" max="500" required>
+          </div>
+          <div class="calc-result" id="calcOutput">
+            Орієнтовна вартість: 500 EUR (розрахунок на 20 європалет)
+          </div>
+          <div class="form-group">
+            <label for="comment">Коментар (необов'язково)</label>
+            <textarea id="comment" rows="3" placeholder="Вкажіть країну ЄС, куди плануєте експорт..."></textarea>
+          </div>
+          <button type="submit" class="btn" style="width: 100%;">Надіслати запит</button>
+          <div class="success-msg" id="successMsg">
+            Дякуємо! Запит прийнято. Менеджер зв'яжеться з вами та надішле зразки сертифікатів.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Підвал (обов'язкові вимоги із завдання) -->
+  <footer>
+    <div class="container">
+      <p><strong>© Ім'я Прізвище, 2026</strong></p>
+      <p>Контактна електронна адреса: <a href="mailto:student.email@example.com">student.email@example.com</a></p>
+      <p style="opacity: 0.75; margin-top: 10px;">Навчальний демонстраційний сайт</p>
+    </div>
+  </footer>
+
+  <script>
+    // Калькулятор вартості комплектів
+    const qtyInput = document.getElementById('qty');
+    const calcOutput = document.getElementById('calcOutput');
+    const pricePerUnit = 250;
+
+    qtyInput.addEventListener('input', function () {
+      const count = parseInt(this.value) || 0;
+      const total = count * pricePerUnit;
+      const pallets = count * 10;
+      calcOutput.textContent = `Орієнтовна вартість: ${total} EUR (розрахунок на ${pallets} європалет)`;
+    });
+
+    // Обробка відправки форми
+    document.getElementById('orderForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('successMsg').style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
